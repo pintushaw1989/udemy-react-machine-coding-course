@@ -8,34 +8,21 @@ import "./StarRating.css";
  * Uses react-icons (Font Awesome pack) for star rendering.
  * Supports full + half star selection with hover preview.
  */
-const StarRating = ({
-  totalStars = 5,
-  initialRating = 0,
-  onChange,
-  size = 44,
-}) => {
+const StarRating = ({ totalStars = 5, initialRating = 0, onChange }) => {
   const [rating, setRating] = useState(initialRating);
   const [hoverRating, setHoverRating] = useState(null);
   const starRefs = useRef([]);
 
   const displayRating = hoverRating !== null ? hoverRating : rating;
 
-  // Pick icon components based on selected set
-  const icons = { full: FaStar, half: FaStarHalfAlt, empty: FaRegStar };
-
   /**
    * Returns the fill state of a star at given index: 'full' | 'half' | 'empty'
    */
   const getStarState = (index) => {
-    const starMin = index;
     const starMax = index + 1;
 
     if (displayRating >= starMax) return "full";
     if (displayRating >= starMax - 0.5) return "half";
-    if (displayRating > starMin) {
-      // Partial fill (e.g. 0.3) — treat as half if ≥ 0.25, otherwise empty
-      return displayRating - starMin >= 0.25 ? "half" : "empty";
-    }
     return "empty";
   };
 
@@ -55,17 +42,15 @@ const StarRating = ({
     return Math.min(value, totalStars);
   };
 
-  const roundToHalf = (value) => Math.round(value * 2) / 2;
-
-  const handleMouseMove = (e, index) => {
-    setHoverRating(getRatingFromEvent(e, index));
-  };
-
   const handleClick = (e, index) => {
-    const value = roundToHalf(getRatingFromEvent(e, index));
+    const value = getRatingFromEvent(e, index);
     setRating(value);
     setHoverRating(null);
     if (onChange) onChange(value);
+  };
+
+  const handleMouseMove = (e, index) => {
+    setHoverRating(getRatingFromEvent(e, index));
   };
 
   const handleMouseLeave = () => setHoverRating(null);
@@ -80,10 +65,10 @@ const StarRating = ({
     let newValue = rating;
     if (e.key === "ArrowRight" || e.key === "ArrowUp") {
       e.preventDefault();
-      newValue = roundToHalf(Math.min(rating + 0.5, totalStars));
+      newValue = Math.min(rating + 0.5, totalStars);
     } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
       e.preventDefault();
-      newValue = roundToHalf(Math.max(rating - 0.5, 0));
+      newValue = Math.max(rating - 0.5, 0);
     } else if (e.key === "Home") {
       e.preventDefault();
       newValue = 0;
@@ -109,7 +94,6 @@ const StarRating = ({
 
       <div
         className="stars-container"
-        onMouseLeave={handleMouseLeave}
         onKeyDown={handleKeyDown}
         role="radiogroup"
         aria-label="Star rating"
@@ -118,26 +102,21 @@ const StarRating = ({
         {stars.map((index) => {
           const state = getStarState(index);
 
-          // Pick correct icon for current state
-          const IconComponent =
-            state === "full"
-              ? icons.full
-              : state === "half"
-                ? icons.half
-                : icons.empty;
-
           return (
             <div
               key={index}
               ref={(el) => (starRefs.current[index] = el)}
               className={`star-wrapper star-wrapper--${state}`}
               onMouseMove={(e) => handleMouseMove(e, index)}
+              onMouseLeave={handleMouseLeave}
               onClick={(e) => handleClick(e, index)}
               role="radio"
               aria-checked={state === "full"}
               aria-label={`${index + 1} star${index !== 0 ? "s" : ""}`}
             >
-              <IconComponent size={size} className="star-icon" />
+              {state === "full" && <FaStar size={40} />}
+              {state === "half" && <FaStarHalfAlt size={40} />}
+              {state === "empty" && <FaRegStar size={40} />}
             </div>
           );
         })}

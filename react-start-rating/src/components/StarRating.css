@@ -3,7 +3,7 @@
   padding: 32px;
   border-radius: 32px;
   text-align: center;
-  min-width: 380px;
+  min-width: 300px;
 }
 
 /* ---------- Heading ---------- */
@@ -17,13 +17,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 32px;
+  gap: 5px;
+  margin-bottom: 30px;
   cursor: pointer;
-}
-
-.stars-container:focus-visible {
-  box-shadow: 0 0 0 3px rgba(255, 183, 77, 0.4);
 }
 
 /* ---------- Individual star wrapper ---------- */
@@ -31,35 +27,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.12s ease;
-  line-height: 0;
 }
 
 .star-wrapper:hover {
   transform: scale(1.15);
 }
 
-/* Icon colors per state */
-.star-icon {
-  transition: color 0.15s ease, filter 0.15s ease;
-}
-
-.star-wrapper--full .star-icon {
+.star-wrapper--full {
   color: #ffb74d;
-  filter: drop-shadow(0 0 4px rgba(255, 183, 77, 0.6));
 }
 
-.star-wrapper--half .star-icon {
+.star-wrapper--half {
   color: #ffb74d;
-  filter: drop-shadow(0 0 4px rgba(255, 183, 77, 0.5));
 }
 
-.star-wrapper--empty .star-icon {
+.star-wrapper--empty {
   color: #4a4a62;
-}
-
-.star-wrapper:hover.star-wrapper--empty .star-icon {
-  color: #6a6a85;
 }
 
 /* ---------- Rating number ---------- */
@@ -86,17 +69,11 @@
   background: #3b3b55;
   border: none;
   color: #d8d8ec;
-  font-size: 1rem;
-  padding: 0.7rem 1.8rem;
-  border-radius: 3rem;
+  font-size: 24px;
+  padding: 8px 16px;
+  border-radius: 48px;
   cursor: pointer;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: inherit;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
-  transition: all 0.2s ease;
+  margin-left: 5px;
 }
 
 /* ---------- Hint row ---------- */
