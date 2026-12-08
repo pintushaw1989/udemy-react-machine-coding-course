@@ -1,0 +1,119 @@
+* {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: #1a1a1b;
+}
+
+.app {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+h2 {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+/* Top-level comment box */
+.new-comment-box {
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.new-comment-box textarea,
+.reply-box textarea {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  resize: vertical;
+}
+
+.new-comment-box button,
+.reply-box button,
+.comment-actions button {
+  margin-top: 8px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 20px;
+  background: #0079d3;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.new-comment-box button:hover,
+.reply-box button:hover,
+.comment-actions button:hover {
+  background: #0060a8;
+}
+
+.replies {
+  margin: 10px 0;
+}
+
+/* Individual comment */
+.comment {
+  background: #fff;
+  /* border: 1px solid #e0e0e0; */
+  border-radius: 6px;
+  padding: 8px 2px 0 24px;
+  margin-bottom: 12px;
+}
+
+.comment-header {
+  font-size: 16px;
+  color: #0079d3;
+  margin-bottom: 4px;
+}
+
+.comment-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.comment-content {
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Reply button (smaller, subtle) */
+.comment-actions button {
+  background: transparent;
+  color: #878a8c;
+  padding: 2px 6px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.comment-actions button:hover {
+  background: #f0f0f0;
+  color: #1a1a1b;
+}
+
+/* Reply input box */
+.reply-box {
+  margin: 8px 0;
+}
+
+.reply-box button {
+  background: #0079d3;
+  color: #fff;
+  padding: 6px 14px;
+}
+
+/* Nested replies: indentation + left border for hierarchy */
+/* .replies {
+  margin-top: 12px;
+  margin-left: 20px;
+  padding-left: 12px;
+  border-left: 2px solid #edeff1;
+} */
